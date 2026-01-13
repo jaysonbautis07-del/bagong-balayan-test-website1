@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Municipality of Balayan</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:#e2e8f0;
+      --card:#ffffff;
+
+      /* Brand */
+      --blue:#0b5ed7; /* primary */
+      --red:#e30613;  /* secondary */
+
+      --shadow: 0 20px 60px rgba(2,6,23,.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 220px;
+    }
+    .brand img{
+      height:42px; width:auto;
+    }
+    .brand .title{
+      display:flex; flex-direction:column; line-height:1.1;
+    }
+    .brand .title strong{font-size:14px; letter-spacing:.2px}
+    .brand .title span{font-size:12px; color:var(--muted)}
+
+    .navlinks{
+      display:flex; gap:8px; align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .navlinks a{
+      padding:10px 12px;
+      border-radius:999px;
+      color: var(--muted);
+      border:1px solid transparent;
+      font-weight:600;
+      font-size:13px;
+    }
+    .navlinks a:hover{
+      border-color: var(--border);
+      color: var(--text);
+      background:#f8fafc;
+    }
+    .navlinks a.active{
+      color: var(--text);
+      background:#f1f5f9;
+      border-color: var(--border);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight:800;
+      font-size:14px;
+      cursor:pointer;
+      transition: transform .06s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 10px 25px rgba(2,6,23,.06);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{
+      background: var(--blue);
+      color:#fff;
+      border-color: rgba(11,94,215,.18);
+      box-shadow: 0 18px 35px rgba(11,94,215,.18);
+    }
+    .btn.secondary{
+      background: var(--red);
+      color:#fff;
+      border-color: rgba(227,6,19,.18);
+      box-shadow: 0 18px 35px rgba(227,6,19,.14);
+    }
+    .btn.ghost{
+      background:#fff;
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow:none;
+    }
+
+    .hero{
+      padding: 48px 0 24px;
+      position: relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-240px -240px auto -240px;
+      height:520px;
+      background:
+        radial-gradient(closest-side, rgba(11,94,215,.10), transparent 70%),
+        radial-gradient(closest-side, rgba(227,6,19,.08), transparent 70%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    @media (max-width: 960px){
+      .hero-grid{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+
+    .hero-card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#f8fafc;
+      border:1px solid var(--border);
+      color: var(--muted);
+      font-weight:700;
+      font-size:12px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    @media (max-width: 520px){
+      h1{font-size:34px}
+    }
+    .lead{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size:16px;
+      max-width: 62ch;
+    }
+    .hero-actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top: 18px;
+    }
+
+    .statwrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top: 18px;
+    }
+    .stat{
+      background:#ffffff;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding:14px;
+    }
+    .stat strong{font-size:18px}
+    .stat span{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+
+    .hero-side{
+      display:grid;
+      gap:12px;
+    }
+    .feature{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      display:flex; gap:14px;
+      align-items:flex-start;
+    }
+    .icon{
+      width:42px; height:42px; border-radius:14px;
+      background:#f1f5f9;
+      border:1px solid var(--border);
+      display:grid; place-items:center;
+      font-weight:900;
+      color: var(--blue);
+      flex:0 0 auto;
+    }
+    .feature h3{margin:0; font-size:16px}
+    .feature p{margin:4px 0 0; color:var(--muted); font-size:13px}
+
+    .section{padding: 26px 0}
+    .section-head{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom: 12px;
+    }
+    .section-head h2{
+      margin:0; font-size:22px; letter-spacing:-.3px;
+    }
+    .section-head p{
+      margin:0; color:var(--muted); font-size:13px;
+      max-width: 70ch;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){ .cards{grid-template-columns:1fr 1fr} }
+    @media (max-width: 620px){ .cards{grid-template-columns:1fr} }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .pill{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#f8fafc;
+      color: var(--muted);
+      font-weight:800;
+      font-size:11px;
+      width:max-content;
+    }
+    .card h3{margin:0; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13px}
+    .card .row{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      margin-top:auto;
+    }
+    .link{
+      font-weight:900;
+      color: var(--blue);
+      font-size:13px;
+    }
+    .link:hover{text-decoration:underline}
+
+    .banner{
+      background: linear-gradient(135deg, rgba(11,94,215,.10), rgba(227,6,19,.08));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      box-shadow: var(--shadow);
+    }
+    .banner strong{font-size:16px}
+    .banner span{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+
+    footer{
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+      color: var(--muted);
+      font-size:12px;
+    }
+
+    /* small mobile menu */
+    .menu-btn{display:none}
+    @media (max-width: 760px){
+      .menu-btn{display:inline-flex}
+      .navlinks{display:none}
+      .navlinks.open{display:flex}
+      .navlinks{width:100%; justify-content:flex-start}
+      .nav{flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <!-- Replace with your logo path -->
+        <img src="assets/bagong-balayan-logo.png" alt="Bagong Balayan Logo">
+        <div class="title">
+          <strong>Municipality of Balayan</strong>
+          <span>Official Website (Concept)</span>
+        </div>
+      </a>
+
+      <button class="btn ghost menu-btn" id="menuBtn" type="button">Menu</button>
+
+      <nav class="navlinks" id="navLinks">
+        <a class="active" href="index.html">Home</a>
+        <a href="#services">Services</a>
+        <a href="#tourism">Tourism</a>
+        <a href="news.html">News</a>
+        <a href="#contact">Contact</a>
+        <a class="btn primary" href="#contact">Get Assistance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="kicker">Bagong Balayan • Fast • Transparent • Accessible</div>
+          <h1>Public services, updates, and help — in one place.</h1>
+          <p class="lead">
+            Welcome to the Municipality of Balayan website concept. Explore services, read announcements,
+            and stay updated with community programs.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="news.html">View Latest News</a>
+            <a class="btn secondary" href="#services">Explore Services</a>
+            <a class="btn ghost" href="#contact">Contact Us</a>
+          </div>
+
+          <div class="statwrap">
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Access to key info</span>
+            </div>
+            <div class="stat">
+              <strong>One Portal</strong>
+              <span>Services & announcements</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="feature">
+            <div class="icon">⚡</div>
+            <div>
+              <h3>Quick Links</h3>
+              <p>Jump to permits, assistance, hotlines, and local updates.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="icon">📰</div>
+            <div>
+              <h3>News & Advisories</h3>
+              <p>Official announcements, events, and emergency advisories.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="icon">📍</div>
+            <div>
+              <h3>Discover Balayan</h3>
+              <p>Explore tourism, culture, and local highlights.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Services</h2>
+            <p>Common LGU services presented in a clean, modern layout. Replace these with your real services.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <span class="pill">Online</span>
+            <h3>Barangay Clearance</h3>
+            <p>Guidelines, requirements, and where to apply.</p>
+            <div class="row">
+              <a class="link" href="#contact">Ask for help</a>
+              <span style="color:var(--muted); font-size:12px;">Updated weekly</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill">Assistance</span>
+            <h3>Social Services</h3>
+            <p>Senior, PWD, and community assistance information.</p>
+            <div class="row">
+              <a class="link" href="#contact">Get assistance</a>
+              <span style="color:var(--muted); font-size:12px;">Walk-in/Online</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill">Permits</span>
+            <h3>Business Permit</h3>
+            <p>Steps, requirements, and reminders for applicants.</p>
+            <div class="row">
+              <a class="link" href="#contact">Inquire</a>
+              <span style="color:var(--muted); font-size:12px;">Guided process</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="banner">
+          <div>
+            <strong>Need help or have a concern?</strong>
+            <span>Send a message — we’ll guide you to the right office.</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" href="#contact">Contact Now</a>
+            <a class="btn secondary" href="news.html">Read Advisories</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tourism">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tourism & Culture</h2>
+            <p>Highlight beaches, heritage, and festivals. Replace with your photos and destinations.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <span class="pill">Destination</span>
+            <h3>Heritage Spots</h3>
+            <p>Showcase historical landmarks and cultural sites.</p>
+            <div class="row">
+              <a class="link" href="#contact">Learn more</a>
+              <span style="color:var(--muted); font-size:12px;">Curated</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="pill">Festival</span>
+            <h3>Town Events</h3>
+            <p>Post schedules, guidelines, and event announcements.</p>
+            <div class="row">
+              <a class="link" href="news.html">See updates</a>
+              <span style="color:var(--muted); font-size:12px;">Live</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="pill">Local</span>
+            <h3>Visitor Info</h3>
+            <p>Basic travel info, map links, and contacts.</p>
+            <div class="row">
+              <a class="link" href="#contact">Ask</a>
+              <span style="color:var(--muted); font-size:12px;">Helpful</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Replace these placeholders with official hotlines, office emails, and social links.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <span class="pill">Hotline</span>
+            <h3>Emergency / Assistance</h3>
+            <p>📞 (000) 000-0000<br>⏱️ 24/7 (example)</p>
+          </div>
+          <div class="card">
+            <span class="pill">Email</span>
+            <h3>Public Information</h3>
+            <p>📩 info@balayan.gov.ph (example)<br>⏱️ Mon–Fri 8AM–5PM</p>
+          </div>
+          <div class="card">
+            <span class="pill">Office</span>
+            <h3>Municipal Hall</h3>
+            <p>📍 Balayan, Batangas<br>🗺️ Add Google Maps link here</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Municipality of Balayan • Concept UI • White background • Blue primary / Red secondary
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn?.addEventListener("click", () => navLinks.classList.toggle("open"));
+  </script>
+</body>
+</html>

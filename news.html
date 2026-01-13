@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Balayan News</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:#e2e8f0;
+      --card:#ffffff;
+
+      --blue:#0b5ed7;
+      --red:#e30613;
+
+      --shadow: 0 20px 60px rgba(2,6,23,.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between; padding:14px 0; gap:14px; flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:42px;width:auto}
+    .brand strong{font-size:14px}
+    .brand span{display:block;font-size:12px;color:var(--muted)}
+    .navlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .navlinks a{padding:10px 12px;border-radius:999px;color:var(--muted);border:1px solid transparent;font-weight:700;font-size:13px}
+    .navlinks a:hover{border-color:var(--border);color:var(--text);background:#f8fafc}
+    .navlinks a.active{color:var(--text);background:#f1f5f9;border-color:var(--border)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 16px;border-radius:999px;border:1px solid var(--border);
+      background:#fff;font-weight:900;font-size:14px;cursor:pointer;
+      box-shadow:0 10px 25px rgba(2,6,23,.06)
+    }
+    .btn.primary{background:var(--blue);color:#fff;border-color:rgba(11,94,215,.18)}
+    .btn.secondary{background:var(--red);color:#fff;border-color:rgba(227,6,19,.18)}
+
+    .page{
+      padding: 34px 0 18px;
+      background:
+        radial-gradient(800px 360px at 18% 10%, rgba(11,94,215,.10), transparent 60%),
+        radial-gradient(800px 360px at 85% 10%, rgba(227,6,19,.08), transparent 60%);
+    }
+    h1{margin:0 0 10px;font-size:34px;letter-spacing:-.6px}
+    p.lead{margin:0;color:var(--muted);max-width:72ch}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .newslist{display:grid;gap:12px}
+    .newsitem{
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding:14px;
+      background:#fff;
+      transition: transform .06s ease;
+    }
+    .newsitem:hover{transform:translateY(-1px)}
+    .tag{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#f8fafc;
+      border:1px solid var(--border);
+      color:var(--muted);
+      font-weight:900;
+      font-size:11px;
+    }
+    .newsitem h3{margin:10px 0 6px;font-size:16px}
+    .meta{font-size:12px;color:var(--muted)}
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+    footer{padding:26px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px;margin-top:22px}
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/bagong-balayan-logo.png" alt="Bagong Balayan Logo">
+        <div>
+          <strong>Municipality of Balayan</strong>
+          <span>News & Advisories</span>
+        </div>
+      </a>
+
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="news.html">News</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="btn primary" href="index.html#contact">Get Assistance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <h1>Latest News & Advisories</h1>
+      <p class="lead">Post official announcements, events, and public advisories here. Replace the sample posts with your real articles.</p>
+
+      <div class="grid">
+        <section class="card">
+          <div class="newslist">
+            <article class="newsitem">
+              <span class="tag">Announcement</span>
+              <h3>Newly Paved Walkway Improves Market Safety</h3>
+              <div class="meta">Posted: Jan 2026 • Gulayan Area, Balayan Public Market</div>
+              <div class="btnrow">
+                <a class="btn primary" href="#">Read</a>
+                <a class="btn secondary" href="#">Share</a>
+              </div>
+            </article>
+
+            <article class="newsitem">
+              <span class="tag">Advisory</span>
+              <h3>Weather Updates and Community Reminders</h3>
+              <div class="meta">Posted: Jan 2026 • DRRM Office</div>
+              <div class="btnrow">
+                <a class="btn primary" href="#">Read</a>
+                <a class="btn secondary" href="#">Share</a>
+              </div>
+            </article>
+
+            <article class="newsitem">
+              <span class="tag">Event</span>
+              <h3>Upcoming Programs and Community Activities</h3>
+              <div class="meta">Posted: Jan 2026 • Municipal Calendar</div>
+              <div class="btnrow">
+                <a class="btn primary" href="#">Read</a>
+                <a class="btn secondary" href="#">Share</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="card">
+          <h3 style="margin:0 0 8px;">Quick Links</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px;">Add official links (Facebook page, hotline, downloadable forms, etc.).</p>
+          <div style="height:12px"></div>
+          <a class="btn primary" href="index.html#contact" style="width:100%;">Contact / Hotlines</a>
+          <div style="height:10px"></div>
+          <a class="btn secondary" href="index.html#services" style="width:100%;">View Services</a>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Municipality of Balayan • News Page
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+  
